@@ -1,0 +1,22 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { RecordPage } from './record-page';
+
+describe('RecordPage', () => {
+  let component: RecordPage;
+  let fixture: ComponentFixture<RecordPage>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [RecordPage],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(RecordPage);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
