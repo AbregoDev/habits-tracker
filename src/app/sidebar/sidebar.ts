@@ -17,9 +17,9 @@ export class Sidebar {
             label: 'Record',
             items: [
                 {
-                    label: 'Cigarretes',
+                    label: 'Cigarettes',
                     icon: PrimeIcons.PLUS,
-                    routerLink: 'record/cigarretes',
+                    routerLink: 'record/cigarettes',
                 },
                 {
                     label: 'Drinks',
