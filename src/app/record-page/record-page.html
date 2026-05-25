@@ -21,6 +21,19 @@
   </div>
 
   <div class="register-row">
+    <label for="day-select" class="sr-only">Day</label>
+    <select
+      id="day-select"
+      class="day-select"
+      [value]="selectedDay()"
+      (change)="selectedDay.set($any($event.target).value)"
+      required
+    >
+      @for (opt of dayOptions; track opt.value) {
+        <option [value]="opt.value">{{ opt.label }}</option>
+      }
+    </select>
+
     <button
       class="register-btn"
       (click)="register()"
