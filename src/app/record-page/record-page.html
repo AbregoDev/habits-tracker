@@ -1,1 +1,30 @@
-<p>record-page works!</p>
+<div class="record-page">
+  <div class="emoji-row" aria-hidden="true">🚬</div>
+
+  <div class="counter-row">
+    <button
+      class="counter-btn"
+      (click)="decrement()"
+      [disabled]="count() === 0"
+      aria-label="Decrement"
+    >−</button>
+
+    <span class="counter-label" aria-live="polite" aria-atomic="true">
+      {{ count() }}
+    </span>
+
+    <button
+      class="counter-btn"
+      (click)="increment()"
+      aria-label="Increment"
+    >+</button>
+  </div>
+
+  <div class="register-row">
+    <button
+      class="register-btn"
+      (click)="register()"
+      [disabled]="!canRegister()"
+    >Register</button>
+  </div>
+</div>
