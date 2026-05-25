@@ -1,9 +1,17 @@
-import { Component, ChangeDetectionStrategy, signal, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
+import { map } from 'rxjs';
 
 export interface DayOption {
   value: string;
   label: string;
 }
+
+const ITEM_EMOJI: Record<string, string> = {
+  cigarettes: '🚬',
+  drinks: '🍺',
+};
 
 @Component({
   selector: 'trk-record-page',
@@ -13,6 +21,13 @@ export interface DayOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RecordPage {
+  private route = inject(ActivatedRoute);
+
+  emoji = toSignal(
+    this.route.paramMap.pipe(map(p => ITEM_EMOJI[p.get('item') ?? ''] ?? '❓')),
+    { initialValue: '❓' },
+  );
+
   count = signal(0);
   canRegister = computed(() => this.count() > 0);
 
