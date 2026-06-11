@@ -38,13 +38,27 @@ ul, li {
         padding: 1rem;
 
         li.sidebar__item {
-            margin: 0.6rem;
+            margin: 0.3rem;
+            padding: 0.3em;
             color: #888;
+            border-radius: 10px;
+            width: 100%;
+
+            &.active {
+                color: #444;
+                background-color: #f5f5f5;
+                font-weight: 500;
+            }
+
+            &:hover {
+                color: #444;
+                background-color: #eee;
+            }
         }
 
         .sidebar__items-group {
-            margin-left: 0.5rem;
-            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+            margin-bottom: 0.2rem;
 
             &-title {
                 font-size: 1.2rem;
@@ -52,7 +66,7 @@ ul, li {
             }
 
             li.sidebar__item {
-                margin-left: 1rem;
+                padding-left: 0.8rem;
             }
         }
     }
