@@ -54,9 +54,4 @@ export class Sidebar {
         }
     ];
     isCollapsed: boolean = true;
-
-    toggleSidebar() {
-        this.isCollapsed = !this.isCollapsed;
-        console.log('Sidebar toggled. Current state:', this.isCollapsed ? 'Collapsed' : 'Expanded');
-    }
 }
