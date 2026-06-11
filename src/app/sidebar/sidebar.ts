@@ -45,17 +45,12 @@ export class Sidebar {
             ]
         },
         {
-            label: 'Other',
-            items: [
-                {
-                    label: 'Settings',
-                    link: 'settings',
-                },
-                {
-                    label: 'About',
-                    link: 'about',
-                }
-            ]
+            label: 'Settings',
+            link: 'settings',
+        },
+        {
+            label: 'About',
+            link: 'about',
         }
     ]);
 }
