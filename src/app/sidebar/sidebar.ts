@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
 import { ChangeDetectionStrategy } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
@@ -17,7 +17,7 @@ interface MenuItems {
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Sidebar {
-    readonly navItems = signal<MenuItems[]>([
+    readonly navItems: MenuItems[] = [
         {
             label: 'Record',
             items: [
@@ -52,5 +52,11 @@ export class Sidebar {
             label: 'About',
             link: 'about',
         }
-    ]);
+    ];
+    isCollapsed: boolean = true;
+
+    toggleSidebar() {
+        this.isCollapsed = !this.isCollapsed;
+        console.log('Sidebar toggled. Current state:', this.isCollapsed ? 'Collapsed' : 'Expanded');
+    }
 }
