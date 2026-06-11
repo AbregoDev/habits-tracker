@@ -1,10 +1,65 @@
 <nav class="sidebar" aria-label="Main navigation">
     <div class="sidebar__header">
-        <span class="sidebar__logo pi pi-chart-line" aria-hidden="true"></span>
-        <span class="sidebar__title">Tracker</span>
+        <span class="sidebar__header-title">Tracker</span>
+        <p-button icon="pi pi-bars" class="sidebar__collapse-button"
+            severity="secondary" />
     </div>
 
-    <p-menu [model]="navItems()"
-        class="sidebar__menu"
-        aria-label="Application navigation" />
+    <ul class="sidebar__content">
+        <div class="sidebar__items-group">
+            <span class="sidebar__items-group-title">Records</span>
+            <ul>
+                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
+                    <a class="sidebar__item-link">
+                        <span class="sidebar__item-label">Coffee</span>
+                    </a>
+                </li>
+                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
+                    <a class="sidebar__item-link">
+                        <span class="sidebar__item-label">Beer</span>
+                    </a>
+                </li>
+                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
+                    <a class="sidebar__item-link">
+                        <span class="sidebar__item-label">Cigarettes</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
+            <a class="sidebar__item-link">
+                <span class="sidebar__item-label">Dashboard</span>
+            </a>
+        </li>
+        <div class="sidebar__items-group">
+            <span class="sidebar__items-group-title">Options</span>
+            <ul>
+                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
+                    <a class="sidebar__item-link">
+                        <span class="sidebar__item-label">Lorem</span>
+                    </a>
+                </li>
+                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
+                    <a class="sidebar__item-link">
+                        <span class="sidebar__item-label">Ipsum</span>
+                    </a>
+                </li>
+                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
+                    <a class="sidebar__item-link">
+                        <span class="sidebar__item-label">Dolor</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <li class="sidebar__item" routerLink="/settings" routerLinkActive="active">
+            <a class="sidebar__item-link">
+                <span class="sidebar__item-label">Settings</span>
+            </a>
+        </li>
+        <li class="sidebar__item" routerLink="/about" routerLinkActive="active">
+            <a class="sidebar__item-link">
+                <span class="sidebar__item-label">About</span>
+            </a>
+        </li>
+    </ul>
 </nav>

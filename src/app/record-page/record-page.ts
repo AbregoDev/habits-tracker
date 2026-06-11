@@ -11,6 +11,7 @@ export interface DayOption {
 const ITEM_EMOJI: Record<string, string> = {
   cigarettes: '🚬',
   drinks: '🍺',
+  coffee: '☕',
 };
 
 @Component({

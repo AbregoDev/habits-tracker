@@ -1,59 +1,49 @@
-:host {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+ul, li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .sidebar {
     display: flex;
     flex-direction: column;
     height: 100%;
-    width: 260px;
-    background-color: var(--p-surface-0);
-    border-right: 1px solid var(--p-surface-200);
-    padding: 1rem 0;
+    width: 250px;
+    border: 1px solid #ddd;
+    box-shadow: 5px 0px 5px rgba(0, 0, 0, 0.15);
 
     &__header {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0.5rem 1.25rem 1.25rem;
-        border-bottom: 1px solid var(--p-surface-200);
-        margin-bottom: 0.5rem;
+        justify-content: space-between;
+        margin: 0.5rem;
+
+        &-title {
+            font-size: 1.8rem;
+            font-weight: 500;
+        }
     }
 
-    &__logo {
-        font-size: 1.5rem;
-        color: var(--p-primary-color);
-    }
+    &__content {
+        padding: 1rem;
 
-    &__title {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: var(--p-text-color);
-        letter-spacing: 0.025em;
-    }
+        li.sidebar__item {
+            margin: 0.6rem;
+            color: #888;
+        }
 
-    &__menu {
-        flex: 1;
-        overflow-y: auto;
-    }
-}
+        .sidebar__items-group {
+            margin-left: 0.5rem;
+            margin-bottom: 0.8rem;
 
-::ng-deep .sidebar__menu {
-    .p-panelmenu-panel {
-        border: none;
-        border-radius: 0;
-    }
+            &-title {
+                font-size: 1.2rem;
+                font-weight: 500;
+            }
 
-    .p-panelmenu-header {
-        border-radius: 0.5rem;
-        margin: 0.125rem 0.5rem;
-    }
-
-    .p-panelmenu-content {
-        border: none;
-        background: transparent;
-        padding-left: 0.5rem;
+            li.sidebar__item {
+                margin-left: 1rem;
+            }
+        }
     }
 }

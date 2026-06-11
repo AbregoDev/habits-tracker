@@ -1,31 +1,38 @@
 import { Component, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { MenuItem, PrimeIcons } from 'primeng/api';
+import { RouterLinkActive } from '@angular/router';
 import { ChangeDetectionStrategy } from '@angular/core';
-import { MenuModule } from 'primeng/menu';
+import { ButtonModule } from 'primeng/button';
+
+interface MenuItems {
+    label: string;
+    link?: string;
+    items?: MenuItems[];
+}
 
 @Component({
     selector: 'trk-sidebar',
-    imports: [MenuModule, RouterLinkActive],
+    imports: [RouterLinkActive, ButtonModule],
     templateUrl: './sidebar.html',
     styleUrl: './sidebar.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Sidebar {
-    readonly navItems = signal<MenuItem[]>([
+    readonly navItems = signal<MenuItems[]>([
         {
             label: 'Record',
             items: [
                 {
+                    label: 'Coffee',
+                    link: 'record/coffee',
+                },
+                {
                     label: 'Cigarettes',
-                    icon: PrimeIcons.PLUS,
-                    routerLink: 'record/cigarettes',
+                    link: 'record/cigarettes',
                 },
                 {
                     label: 'Drinks',
-                    icon: PrimeIcons.PLUS,
-                    routerLink: 'record/drinks',
-                }
+                    link: 'record/drinks',
+                },
             ]
         },
         {
@@ -33,7 +40,7 @@ export class Sidebar {
             items: [
                 {
                     label: 'Dashboard',
-                    icon: PrimeIcons.CHART_BAR,
+                    link: 'dashboard',
                 }
             ]
         },
@@ -42,11 +49,11 @@ export class Sidebar {
             items: [
                 {
                     label: 'Settings',
-                    icon: PrimeIcons.COG,
+                    link: 'settings',
                 },
                 {
                     label: 'About',
-                    icon: PrimeIcons.INFO_CIRCLE,
+                    link: 'about',
                 }
             ]
         }
