@@ -1,66 +1,32 @@
-<nav class="sidebar" aria-label="Main navigation"
-    [class.sidebar--expanded]="!isCollapsed">
+<nav class="sidebar" aria-label="Main navigation" [class.sidebar--expanded]="!isCollapsed">
     <div class="sidebar__header">
         <span class="sidebar__header-title">Tracker</span>
-        <p-button icon="pi pi-bars" class="sidebar__collapse-button"
-            severity="secondary" (click)="isCollapsed = !isCollapsed" />
+        <p-button icon="pi pi-bars" class="sidebar__collapse-button" severity="secondary"
+            (click)="isCollapsed = !isCollapsed" />
     </div>
 
     <ul class="sidebar__content">
+        @for (item of navItems; track $index) {
+        @if (item.childrenItems) {
         <div class="sidebar__items-group">
-            <span class="sidebar__items-group-title">Records</span>
+            <span class="sidebar__items-group-title">{{ item.label }}</span>
             <ul>
-                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
+                @for (childItem of item.childrenItems; track $index) {
+                <li class="sidebar__item" [routerLink]="childItem.link" routerLinkActive="active">
                     <a class="sidebar__item-link">
-                        <span class="sidebar__item-label">Coffee</span>
+                        <span class="sidebar__item-label">{{ childItem.label }}</span>
                     </a>
                 </li>
-                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
-                    <a class="sidebar__item-link">
-                        <span class="sidebar__item-label">Beer</span>
-                    </a>
-                </li>
-                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
-                    <a class="sidebar__item-link">
-                        <span class="sidebar__item-label">Cigarettes</span>
-                    </a>
-                </li>
+                }
             </ul>
         </div>
-        <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
+        } @else {
+        <li class="sidebar__item" [routerLink]="item.link" routerLinkActive="active">
             <a class="sidebar__item-link">
-                <span class="sidebar__item-label">Dashboard</span>
+                <span class="sidebar__item-label">{{ item.label }}</span>
             </a>
         </li>
-        <div class="sidebar__items-group">
-            <span class="sidebar__items-group-title">Options</span>
-            <ul>
-                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
-                    <a class="sidebar__item-link">
-                        <span class="sidebar__item-label">Lorem</span>
-                    </a>
-                </li>
-                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
-                    <a class="sidebar__item-link">
-                        <span class="sidebar__item-label">Ipsum</span>
-                    </a>
-                </li>
-                <li class="sidebar__item" routerLink="/dashboard" routerLinkActive="active">
-                    <a class="sidebar__item-link">
-                        <span class="sidebar__item-label">Dolor</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <li class="sidebar__item" routerLink="/settings" routerLinkActive="active">
-            <a class="sidebar__item-link">
-                <span class="sidebar__item-label">Settings</span>
-            </a>
-        </li>
-        <li class="sidebar__item" routerLink="/about" routerLinkActive="active">
-            <a class="sidebar__item-link">
-                <span class="sidebar__item-label">About</span>
-            </a>
-        </li>
+        }
+        }
     </ul>
 </nav>

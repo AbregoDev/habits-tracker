@@ -1,17 +1,17 @@
 import { Component } from '@angular/core';
-import { RouterLinkActive } from '@angular/router';
+import { RouterLinkActive, RouterLink } from '@angular/router';
 import { ChangeDetectionStrategy } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 
 interface MenuItems {
     label: string;
     link?: string;
-    items?: MenuItems[];
+    childrenItems?: MenuItems[];
 }
 
 @Component({
     selector: 'trk-sidebar',
-    imports: [RouterLinkActive, ButtonModule],
+    imports: [RouterLinkActive, RouterLink, ButtonModule],
     templateUrl: './sidebar.html',
     styleUrl: './sidebar.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,7 +20,7 @@ export class Sidebar {
     readonly navItems: MenuItems[] = [
         {
             label: 'Record',
-            items: [
+            childrenItems: [
                 {
                     label: 'Coffee',
                     link: 'record/coffee',
@@ -37,7 +37,7 @@ export class Sidebar {
         },
         {
             label: 'Analytics',
-            items: [
+            childrenItems: [
                 {
                     label: 'Dashboard',
                     link: 'dashboard',
