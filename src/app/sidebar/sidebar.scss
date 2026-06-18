@@ -1,3 +1,5 @@
+@use '../dimensions' as dm;
+
 ul, li {
     list-style: none;
     padding: 0;
@@ -11,12 +13,8 @@ ul, li {
     z-index: 1;
     height: 100%;
 
-    $total-sidebar-width: 250px;
-    $toggle-button-width: 40px;
-    $toggle-button-margin: 8px;
-
-    width: $total-sidebar-width;
-    left: calc(-#{$total-sidebar-width} + #{$toggle-button-width} + 2 * #{$toggle-button-margin});
+    width: dm.$total-sidebar-width;
+    left: calc(dm.$total-collapsed-width - dm.$total-sidebar-width);
 
     transition: left 0.3s ease;
 
