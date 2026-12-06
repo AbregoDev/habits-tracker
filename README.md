@@ -20,9 +20,14 @@ and exposes anonymous endpoints:
 
 - `GET /api/health` – backend status; pings MongoDB. Returns 200 `{ "status": "ok", "database": "up" }` or 503 `{ "status": "degraded", "database": "down" }`.
 - `POST /api/records` – creates a record from `{ activity, quantity, eventTimestamp }` and returns 201 with the stored record.
+- `GET /api/records` – returns 200 with all records ordered by `eventTimestamp` descending (newest record date first), with descending ID as a tie-breaker. Each record contains `{ _id, activity, quantity, eventTimestamp, registeredAt }`; IDs are strings and timestamps are ISO date strings. Returns `[]` when there are no records.
 
 Configure `MONGODB_URI` (required) as app settings
 (locally in `api/local.settings.json`, which is git-ignored).
+
+When running the API locally with `func start`, allow the Angular dev server origin by adding
+`"Host": { "CORS": "http://localhost:4200" }` to `api/local.settings.json`. This isn't needed
+when deployed, because Static Web Apps serves the frontend and API from the same origin.
 
 After the deployment completes, test it using your Static Web App's URL:
 

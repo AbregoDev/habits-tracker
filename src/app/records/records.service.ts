@@ -19,6 +19,10 @@ export class RecordsService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = `${environment.apiUrl}/records`;
 
+  getAll(): Observable<TrackerRecord[]> {
+    return this.http.get<TrackerRecord[]>(this.baseUrl);
+  }
+
   create(request: CreateRecordRequest): Observable<TrackerRecord> {
     return this.http.post<TrackerRecord>(this.baseUrl, request);
   }

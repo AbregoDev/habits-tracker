@@ -1,0 +1,53 @@
+<span class="visually-hidden" role="status">
+  @if (loading()) {
+    Loading records.
+  } @else if (failed()) {
+    Could not fetch records.
+  } @else {
+    {{ records().length }} records loaded.
+  }
+</span>
+<div [attr.aria-busy]="loading()">
+  <p-table
+    [value]="records()"
+    dataKey="_id"
+    [pt]="{ table: { 'aria-label': 'Records' } }"
+    [tableStyle]="{ 'min-width': '30rem' }"
+  >
+    <ng-template #header>
+      <tr>
+        <th scope="col">Activity</th>
+        <th scope="col">Quantity</th>
+        <th scope="col">Record date</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-record>
+      <tr>
+        <td>{{ record.activity }}</td>
+        <td>{{ record.quantity }}</td>
+        <td>{{ record.eventTimestamp | date: 'medium' }}</td>
+      </tr>
+    </ng-template>
+    <ng-template #emptymessage>
+      @if (loading()) {
+        @for (row of skeletonRows; track row) {
+          <tr aria-hidden="true">
+            <td><p-skeleton /></td>
+            <td><p-skeleton /></td>
+            <td><p-skeleton /></td>
+          </tr>
+        }
+      } @else {
+        <tr>
+          <td colspan="3">
+            @if (failed()) {
+              Could not fetch records. Please check your connection and try again.
+            } @else {
+              No records yet.
+            }
+          </td>
+        </tr>
+      }
+    </ng-template>
+  </p-table>
+</div>

@@ -12,8 +12,9 @@
             <span class="sidebar__items-group-title">{{ item.label }}</span>
             <ul>
                 @for (childItem of item.childrenItems; track $index) {
-                <li class="sidebar__item" [routerLink]="childItem.link" routerLinkActive="active">
-                    <a class="sidebar__item-link">
+                <li class="sidebar__item" routerLinkActive="active">
+                    <a class="sidebar__item-link" [routerLink]="childItem.link" ariaCurrentWhenActive="page"
+                        routerLinkActive>
                         <span class="sidebar__item-label">{{ childItem.label }}</span>
                     </a>
                 </li>
