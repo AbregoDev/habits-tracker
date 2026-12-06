@@ -2,42 +2,55 @@
   <div class="emoji-row" aria-hidden="true">{{ emoji() }}</div>
 
   <div class="counter-row">
-    <button
-      class="counter-btn"
-      (click)="decrement()"
+    <p-button
+      icon="pi pi-minus"
+      [rounded]="true"
+      [outlined]="true"
+      size="large"
+      ariaLabel="Decrement"
       [disabled]="count() === 0"
-      aria-label="Decrement"
-    >-</button>
+      (onClick)="decrement()"
+    />
 
     <span class="counter-label" aria-live="polite" aria-atomic="true">
       {{ count() }}
     </span>
 
-    <button
-      class="counter-btn"
-      (click)="increment()"
-      aria-label="Increment"
-    >+</button>
+    <p-button
+      icon="pi pi-plus"
+      [rounded]="true"
+      [outlined]="true"
+      size="large"
+      ariaLabel="Increment"
+      (onClick)="increment()"
+    />
   </div>
 
   <div class="register-row">
-    <label for="day-select" class="sr-only">Day</label>
-    <select
-      id="day-select"
-      class="day-select"
-      [value]="selectedDay()"
-      (change)="selectedDay.set($any($event.target).value)"
-      required
-    >
-      @for (opt of dayOptions; track opt.value) {
-        <option [value]="opt.value">{{ opt.label }}</option>
-      }
-    </select>
+    <label for="event-date">Date</label>
+    <p-datepicker
+      inputId="event-date"
+      dateFormat="yy-mm-dd"
+      [maxDate]="maxDate"
+      [formControl]="dateControl"
+      [fluid]="true"
+    />
 
-    <button
-      class="register-btn"
-      (click)="register()"
+    <label for="event-time">Time</label>
+    <p-datepicker
+      inputId="event-time"
+      [formControl]="timeControl"
+      [timeOnly]="true"
+      [fluid]="true"
+    />
+
+    <p-button
+      label="Register"
+      icon="pi pi-check"
+      [fluid]="true"
+      [loading]="saving()"
       [disabled]="!canRegister()"
-    >Register</button>
+      (onClick)="register()"
+    />
   </div>
 </div>

@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ToastModule } from 'primeng/toast';
 import { Sidebar } from './sidebar/sidebar';
 
 @Component({
@@ -7,6 +8,7 @@ import { Sidebar } from './sidebar/sidebar';
   imports: [
     RouterOutlet,
     Sidebar,
+    ToastModule,
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'
