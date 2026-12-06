@@ -12,6 +12,42 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Azure Functions API
+
+The `api/` directory contains a TypeScript Azure Functions app deployed alongside
+the frontend by the existing Azure Static Web Apps workflow. It uses Node.js 22
+and exposes anonymous endpoints:
+
+- `GET /api/health` – backend status; pings MongoDB. Returns 200 `{ "status": "ok", "database": "up" }` or 503 `{ "status": "degraded", "database": "down" }`.
+- `POST /api/records` – creates a record from `{ activity, quantity, eventTimestamp }` and returns 201 with the stored record.
+
+Configure `MONGODB_URI` (required) as app settings
+(locally in `api/local.settings.json`, which is git-ignored).
+
+After the deployment completes, test it using your Static Web App's URL:
+
+```bash
+curl https://<your-static-web-app-hostname>/api/hello
+```
+
+Expected response (HTTP 200, JSON):
+
+```json
+{ "message": "Hello, world!" }
+```
+
+To run the API locally, install Node.js 22 and
+[Azure Functions Core Tools v4](https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local),
+then run from the repository root:
+
+```bash
+npm ci --prefix api
+FUNCTIONS_WORKER_RUNTIME=node npm start --prefix api
+```
+
+In another terminal, run `curl http://localhost:7071/api/hello`.
+This HTTP-only function does not require a storage account or function key.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
