@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
+import { MessageService } from 'primeng/api';
 
 import { RecordPage } from './record-page';
 
@@ -9,6 +12,7 @@ describe('RecordPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [RecordPage],
+      providers: [provideHttpClient(), provideRouter([]), MessageService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(RecordPage);
