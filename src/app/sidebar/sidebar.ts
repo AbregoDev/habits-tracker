@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, inject, signal } from '@angular/core';
 import { RouterLinkActive, RouterLink } from '@angular/router';
 import { ChangeDetectionStrategy } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
@@ -15,6 +15,7 @@ interface MenuItems {
     templateUrl: './sidebar.html',
     styleUrl: './sidebar.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    host: { '(document:click)': 'onDocumentClick($event)' },
 })
 export class Sidebar {
     readonly navItems: MenuItems[] = [
@@ -53,5 +54,16 @@ export class Sidebar {
             link: 'about',
         }
     ];
-    isCollapsed: boolean = true;
+    private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+    readonly isCollapsed = signal(true);
+
+    toggle(): void {
+        this.isCollapsed.update(v => !v);
+    }
+
+    onDocumentClick(event: Event): void {
+        if (!this.isCollapsed() && !event.composedPath().includes(this.host.nativeElement)) {
+            this.isCollapsed.set(true);
+        }
+    }
 }

@@ -1,8 +1,8 @@
-<nav class="sidebar" aria-label="Main navigation" [class.sidebar--expanded]="!isCollapsed">
+<nav class="sidebar" aria-label="Main navigation" [class.sidebar--expanded]="!isCollapsed()">
     <div class="sidebar__header">
         <span class="sidebar__header-title">Tracker</span>
         <p-button icon="pi pi-bars" class="sidebar__collapse-button" severity="secondary"
-            (click)="isCollapsed = !isCollapsed" />
+            (click)="toggle()" />
     </div>
 
     <ul class="sidebar__content">
